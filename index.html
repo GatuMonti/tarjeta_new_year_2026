@@ -4,25 +4,92 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tarjeta - Año Nuevo 2026</title>
+
   <style>
-    html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial, Helvetica, sans-serif;background:#111}
-    .wrap{display:flex;flex-direction:column;height:100%;}
-    header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:rgba(0,0,0,0.45);backdrop-filter: blur(6px);color:white}
-    header h1{font-size:16px;margin:0}
-    .player{display:flex;gap:10px;align-items:center}
-    .btn{background:#fff1;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
-    .btn:active{transform:scale(.98)}
-    main{flex:1;display:grid;place-items:center;padding:12px}
-    .pdf-frame{width:100%;height:100%;max-width:1100px;max-height:820px;box-shadow:0 10px 40px rgba(0,0,0,.6);border-radius:8px;overflow:hidden;border:4px solid #fff}
-    .cover-msg{position:fixed;left:18px;bottom:18px;background:rgba(0,0,0,.6);color:#fff;padding:10px 12px;border-radius:8px;font-size:14px}
-    /* small screens */
-    @media (max-width:600px){header h1{font-size:14px}.pdf-frame{max-width:100%;max-height:calc(100vh - 130px);border-width:2px}}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:Inter, system-ui, Arial, Helvetica, sans-serif;
+      background:#111;
+    }
+    .wrap{
+      display:flex;
+      flex-direction:column;
+      height:100%;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 18px;
+      background:rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      color:white;
+    }
+    header h1{
+      font-size:16px;
+      margin:0;
+    }
+    .player{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn{
+      background:#fff1;
+      padding:10px 14px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      color:white;
+    }
+    .btn:active{
+      transform:scale(.98);
+    }
+    main{
+      flex:1;
+      display:grid;
+      place-items:center;
+      padding:12px;
+    }
+    .pdf-frame{
+      width:100%;
+      height:100%;
+      max-width:1100px;
+      max-height:820px;
+      box-shadow:0 10px 40px rgba(0,0,0,.6);
+      border-radius:8px;
+      overflow:hidden;
+      border:4px solid #fff;
+    }
+    .cover-msg{
+      position:fixed;
+      left:18px;
+      bottom:18px;
+      background:rgba(0,0,0,.6);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:8px;
+      font-size:14px;
+    }
+
+    @media (max-width:600px){
+      header h1{font-size:14px}
+      .pdf-frame{
+        max-width:100%;
+        max-height:calc(100vh - 130px);
+        border-width:2px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <header>
       <h1>Tarjeta Año Nuevo 2026</h1>
+
       <div class="player">
         <button id="playBtn" class="btn">Reproducir música</button>
         <button id="muteBtn" class="btn">Silenciar</button>
@@ -30,19 +97,19 @@
     </header>
 
     <main>
-      <!-- Para que la página se vea exactamente como el PDF, deja el archivo PDF en la misma carpeta que este HTML
-           y nómbralo exactamente: TARJETA AÑO NUEVO 2026.pdf  -->
       <div class="pdf-frame">
-        <iframe id="pdfFrame" src="TARJETA AÑO NUEVO 2026.pdf" title="Tarjeta PDF" style="width:100%;height:100%;border:0"></iframe>
+        <!-- MOSTRAR PDF DIRECTO (FUNCIONA EN PC Y CELULAR) -->
+        <iframe id="pdfFrame" src="tarjeta.pdf" style="width:100%;height:100%;border:0"></iframe>
       </div>
     </main>
 
-    <div class="cover-msg" id="coverMsg">Si el audio no arranca automáticamente, tocá "Reproducir música". En móviles el navegador puede pedir interacción para permitir sonido.</div>
+    <div class="cover-msg" id="coverMsg">
+      Si el audio no arranca automáticamente, tocá "Reproducir música".
+    </div>
   </div>
 
-  <!-- Coloca el archivo MP3 en la misma carpeta que este HTML con este nombre: TARANTELA NAPOLITANA - Florian Yubero Cañas.mp3 -->
   <audio id="bgAudio" loop preload="auto">
-    <source src="TARANTELA NAPOLITANA - Florian Yubero Cañas.mp3" type="audio/mpeg">
+    <source src="musica.mp3" type="audio/mpeg">
     Tu navegador no soporta audio.
   </audio>
 
@@ -56,23 +123,19 @@
     let isMuted = false;
 
     async function tryAutoplay(){
-      // intentamos reproducir al cargar; muchos navegadores bloquean autoplay con sonido
       try{
-        audio.volume = 0.6; // volumen razonable
+        audio.volume = 0.6;
         await audio.play();
         isPlaying = true;
         playBtn.textContent = 'Pausar música';
         coverMsg.style.display = 'none';
       }catch(e){
-        // autoplay bloqueado — esperamos interacción del usuario
-        console.warn('Autoplay bloqueado por el navegador', e);
         isPlaying = false;
         playBtn.textContent = 'Reproducir música';
         coverMsg.style.display = 'block';
       }
     }
 
-    // Llamamos al intento de autoplay al cargar la página
     window.addEventListener('load', ()=>{
       tryAutoplay();
     });
@@ -90,8 +153,7 @@
           playBtn.textContent = 'Pausar música';
           coverMsg.style.display = 'none';
         }catch(e){
-          console.error('Error al reproducir:', e);
-          alert('El navegador bloqueó la reproducción. Toca la pantalla o el botón de reproducir nuevamente.');
+          alert('El navegador bloqueó la reproducción. Tocá nuevamente.');
         }
       }
     });
@@ -102,18 +164,20 @@
       muteBtn.textContent = isMuted ? 'Sonar' : 'Silenciar';
     });
 
-    // Mejora de UX: si el usuario hace cualquier toque, intentamos reproducir (útil en móviles)
-    ['click','touchstart'].forEach(evt => document.addEventListener(evt, async function engageOnce(){
-      if(!isPlaying){
-        try{ await audio.play(); isPlaying=true; playBtn.textContent='Pausar música'; coverMsg.style.display='none'; }
-        catch(e){}
-      }
-      // removemos este listener para que solo actúe la primera interacción
-      document.removeEventListener(evt, engageOnce);
-    }));
-
-    // Si querés que la página force la vista "a pantalla completa" del PDF en algunos navegadores,
-    // podés reemplazar el <iframe> por un visor PDF.js. Si te interesa lo hago yo.
+    ['click','touchstart'].forEach(evt => {
+      document.addEventListener(evt, async function engager(){
+        if(!isPlaying){
+          try{
+            await audio.play();
+            isPlaying = true;
+            playBtn.textContent = 'Pausar música';
+            coverMsg.style.display = 'none';
+          }catch(e){}
+        }
+        document.removeEventListener(evt, engager);
+      });
+    });
   </script>
+
 </body>
 </html>
